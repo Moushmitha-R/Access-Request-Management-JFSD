@@ -16,8 +16,8 @@ public class JwtService {
     private final SecretKey key;
     private final long expirationMs;
 
-    public JwtService(@Value("${app.jwt.secret}") String secret,
-                      @Value("${app.jwt.expiration-ms}") long expirationMs) {
+    public JwtService(@Value("${JWT_SECRET}") String secret,
+                      @Value("${JWT_EXPIRATION_MS}") long expirationMs) {
         byte[] raw = Base64.getDecoder().decode(secret);
         if (raw.length < 32) {
             throw new IllegalArgumentException("JWT_SECRET must decode to at least 32 bytes");
