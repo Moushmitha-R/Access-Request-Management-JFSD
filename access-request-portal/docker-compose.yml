@@ -1,8 +1,0 @@
-services:
-  mongodb:
-    image: mongo:7
-    container_name: access-portal-mongodb
-    ports: ["27017:27017"]
-    volumes: ["access_portal_mongo_data:/data/db"]
-volumes:
-  access_portal_mongo_data:
